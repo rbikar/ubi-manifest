@@ -16,6 +16,7 @@ from ubi_manifest.worker.models import ModularDepsolverItem, UbiUnit
 from ubi_manifest.worker.pulp_queries import search_modulemd_defaults, search_modulemds
 from ubi_manifest.worker.utils import (
     get_criteria_for_modules,
+    get_criteria_for_modulemd_defaults,
     get_modulemd_output_set,
     split_filename,
 )
@@ -91,7 +92,7 @@ class ModularDepsolver:
         self.modules.extend(filtered_modules)
 
         modules_to_search = []
-        modulemd_defaults_criteria = get_criteria_for_modules(filtered_modules)
+        modulemd_defaults_criteria = get_criteria_for_modulemd_defaults(filtered_modules)
         self.default_modulemds.extend(
             f_proxy(  # type: ignore [arg-type]
                 self._executor.submit(
@@ -175,11 +176,11 @@ class ModularDepsolver:
                 )
 
         # append ModulemdDefaultsUnits to output set
-        def_mod_ids = set()
+        def_mod_name_stream_set = set()
         for def_mod in self.default_modulemds:
             # filter duplicates
-            if def_mod.unit_id not in def_mod_ids:
-                def_mod_ids.add(f"{def_mod.name}:{def_mod.stream}")
+            if f"{def_mod.name}:{def_mod.stream}" not in def_mod_name_stream_set:
+                def_mod_name_stream_set.add(f"{def_mod.name}:{def_mod.stream}")
                 modules_out.setdefault(def_mod.associate_source_repo_id, []).append(
                     def_mod
                 )

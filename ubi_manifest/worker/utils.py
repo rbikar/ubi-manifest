@@ -419,3 +419,16 @@ def get_criteria_for_modules(modules: list[UbiUnit]) -> list[Criteria]:
     fields = ["name", "stream"]
     or_criteria = create_or_criteria(fields, criteria_values)
     return or_criteria
+
+
+def get_criteria_for_modulemd_defaults(modules: list[UbiUnit]) -> list[Criteria]:
+    """
+    Creates OR criteria that search for all modulemd_defaults by name.
+    """
+    criteria_values = []
+    for module in modules:
+        criteria_values.append(
+            (module.name,)
+        )
+    fields = ["name"]
+    return create_or_criteria(fields, criteria_values)

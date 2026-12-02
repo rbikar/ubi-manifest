@@ -18,6 +18,7 @@ from ubi_manifest.worker.utils import (
     create_or_criteria,
     flatten_list_of_sets,
     get_criteria_for_modules,
+    get_criteria_for_modulemd_defaults,
     get_modulemd_output_set,
     get_n_latest_from_content,
     is_blacklisted,
@@ -681,18 +682,28 @@ def test_get_modulemd_output_set():
 
 def test_get_criteria_for_modules():
     # define units to search
-    unit1 = ModulemdDependency(
+    unit1 = ModulemdUnit(
         name="perl",
         stream="5.30",
+        version=8,
+        context="abc",
+        arch="x86_64",
     )
 
-    unit2 = ModulemdDependency(
+    unit2 = ModulemdUnit(
         name="perl",
         stream="6.30",
+        version=8,
+        context="abc",
+        arch="x86_64",
     )
 
-    unit3 = ModulemdDependency(
+    unit3 = ModulemdUnit(
         name="perl-YAML",
+        stream=None,
+        version=8,
+        context="abc",
+        arch="x86_64",
     )
 
     expected_criteria = create_or_criteria(
@@ -700,7 +711,30 @@ def test_get_criteria_for_modules():
         [("perl", "5.30"), ("perl", "6.30"), ("perl-YAML", Matcher.exists())],
     )
     criteria = get_criteria_for_modules([unit1, unit2, unit3])
+    assert criteria == expected_criteria
 
+def test_get_criteria_for_modulemd_defaults():
+    # define units to search
+    unit1 = ModulemdUnit(
+        name="perl",
+        stream="5.30",
+        version=8,
+        context="abc",
+        arch="x86_64",  
+    )
+    unit2 = ModulemdUnit(
+        name="perl-YAML",
+        stream="1.24",
+        version=8,
+        context="abc",
+        arch="x86_64",  
+    )
+    expected_criteria = create_or_criteria(
+        ["name"],
+        [("perl",), ("perl-YAML",)],
+    )
+    criteria = get_criteria_for_modulemd_defaults([unit1, unit2])
+    assert criteria == expected_criteria
 
 @pytest.mark.parametrize(
     "requirement, provider, expected_result",
