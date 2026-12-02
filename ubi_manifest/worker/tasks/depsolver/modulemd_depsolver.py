@@ -15,8 +15,8 @@ from pubtools.pulplib import ModulemdUnit, YumRepository
 from ubi_manifest.worker.models import ModularDepsolverItem, UbiUnit
 from ubi_manifest.worker.pulp_queries import search_modulemd_defaults, search_modulemds
 from ubi_manifest.worker.utils import (
-    get_criteria_for_modules,
     get_criteria_for_modulemd_defaults,
+    get_criteria_for_modules,
     get_modulemd_output_set,
     split_filename,
 )
@@ -92,7 +92,9 @@ class ModularDepsolver:
         self.modules.extend(filtered_modules)
 
         modules_to_search = []
-        modulemd_defaults_criteria = get_criteria_for_modulemd_defaults(filtered_modules)
+        modulemd_defaults_criteria = get_criteria_for_modulemd_defaults(
+            filtered_modules
+        )
         self.default_modulemds.extend(
             f_proxy(  # type: ignore [arg-type]
                 self._executor.submit(

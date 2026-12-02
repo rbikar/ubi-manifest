@@ -17,8 +17,8 @@ from ubi_manifest.worker.ubi_config import UbiConfigLoader
 from ubi_manifest.worker.utils import (
     create_or_criteria,
     flatten_list_of_sets,
-    get_criteria_for_modules,
     get_criteria_for_modulemd_defaults,
+    get_criteria_for_modules,
     get_modulemd_output_set,
     get_n_latest_from_content,
     is_blacklisted,
@@ -713,6 +713,7 @@ def test_get_criteria_for_modules():
     criteria = get_criteria_for_modules([unit1, unit2, unit3])
     assert criteria == expected_criteria
 
+
 def test_get_criteria_for_modulemd_defaults():
     # define units to search
     unit1 = ModulemdUnit(
@@ -720,14 +721,14 @@ def test_get_criteria_for_modulemd_defaults():
         stream="5.30",
         version=8,
         context="abc",
-        arch="x86_64",  
+        arch="x86_64",
     )
     unit2 = ModulemdUnit(
         name="perl-YAML",
         stream="1.24",
         version=8,
         context="abc",
-        arch="x86_64",  
+        arch="x86_64",
     )
     expected_criteria = create_or_criteria(
         ["name"],
@@ -735,6 +736,7 @@ def test_get_criteria_for_modulemd_defaults():
     )
     criteria = get_criteria_for_modulemd_defaults([unit1, unit2])
     assert criteria == expected_criteria
+
 
 @pytest.mark.parametrize(
     "requirement, provider, expected_result",

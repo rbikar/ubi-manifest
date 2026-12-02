@@ -427,8 +427,6 @@ def get_criteria_for_modulemd_defaults(modules: list[UbiUnit]) -> list[Criteria]
     """
     criteria_values = []
     for module in modules:
-        criteria_values.append(
-            (module.name,)
-        )
+        criteria_values.append((module.name,))
     fields = ["name"]
     return create_or_criteria(fields, criteria_values)

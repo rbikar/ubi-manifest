@@ -159,8 +159,11 @@ def test_run(pulp):
         assert data["rpm_dependencies"] == expected_out["modular_rpms"]
 
         modules_repo1 = [x for x in expected_out["modulemds"] if x[2] == "test_repo_1"]
-        assert len(data["modules_out"]["test_repo_1"]) == len(modules_repo1) + len(expected_out["modulemd_defaults"]) - 1 # deduplication of 1 modulemd_default unit
-        modules_repo2  = [x for x in expected_out["modulemds"] if x[2] == "test_repo_2"]
+        assert (
+            len(data["modules_out"]["test_repo_1"])
+            == len(modules_repo1) + len(expected_out["modulemd_defaults"]) - 1
+        )  # deduplication of 1 modulemd_default unit
+        modules_repo2 = [x for x in expected_out["modulemds"] if x[2] == "test_repo_2"]
         # no modulemd_defaults in repo_2
         assert len(data["modules_out"]["test_repo_2"]) == len(modules_repo2)
 
@@ -377,11 +380,10 @@ def _prepare_pulp(pulp):
             (module.name, module.stream, module.repo_id)
             for module in repo_1_units
             if isinstance(module, ModulemdDefaultsUnit) and not module.name == "ignored"
-            
         ]
         # extra added due to change in modulemd_default search which ignores stream
-        + [(module_dep_def2.name, module_dep_def2.stream, module_dep_def2.repo_id)] 
-    ) 
+        + [(module_dep_def2.name, module_dep_def2.stream, module_dep_def2.repo_id)]
+    )
     expected_modulemd_defaults.sort(key=lambda x: (x[0], x[1]))
     expected_modulemds.sort(key=lambda x: (x[0], x[1]))
 
